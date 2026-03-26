@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>BiX App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-bolt text-yellow"></i> <span>BiX</span>
+        </div>
+        <div class="header-actions">
+            <button id="lang-btn" class="lang-switch">عربي</button>
+            <div class="status-badge"><span class="dot"></span> <span data-i18n="online">Online</span></div>
+        </div>
+    </header>
+
+    <main class="app-content">
+        
+        <section id="home" class="tab-pane active">
+            <div class="card main-balance-card">
+                <div class="b-left">
+                    <span class="label" data-i18n="your_bix">YOUR BIX</span>
+                    <h1 class="amount" id="balance-amount">0.00</h1>
+                    <div class="usdt-val">≈$<span id="usdt-amount">0.00</span> USDT <span class="earn-more"><span data-i18n="earn_more">Earn more</span> <i class="fa-solid fa-chevron-right"></i></span></div>
+                </div>
+                <div class="b-right">
+                    <div class="glow-icon-box"><i class="fa-solid fa-coins"></i></div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <button class="btn btn-yellow"><i class="fa-solid fa-bolt"></i> <span data-i18n="earn">Earn</span></button>
+                <button class="btn btn-dark"><i class="fa-solid fa-wallet"></i> <span data-i18n="withdraw">Withdraw</span></button>
+            </div>
+
+            <div class="grid-3 stats-grid">
+                <div class="stat-box">
+                    <div class="icon"><i class="fa-regular fa-circle-check"></i></div>
+                    <span class="title" data-i18n="tasks">Tasks</span>
+                    <span class="val">0/2</span>
+                </div>
+                <div class="stat-box">
+                    <div class="icon"><i class="fa-solid fa-trophy"></i></div>
+                    <span class="title" data-i18n="rank">Rank</span>
+                    <span class="val">#---</span>
+                </div>
+                <div class="stat-box">
+                    <div class="icon"><i class="fa-solid fa-user-group"></i></div>
+                    <span class="title" data-i18n="refs">Refs</span>
+                    <span class="val" id="ref-count">0</span>
+                </div>
+            </div>
+
+            <h3 class="section-title" data-i18n="avail_tasks">AVAILABLE TASKS</h3>
+            <div class="task-card">
+                <div class="t-icon yellow"><i class="fa-brands fa-telegram"></i></div>
+                <div class="t-info">
+                    <h4 data-i18n="join_ch1">Join BiX Channel</h4>
+                    <span class="reward"><i class="fa-solid fa-bolt"></i> 20 BiX</span>
+                </div>
+                <button class="btn-sm btn-light" data-i18n="start">Start</button>
+            </div>
+        </section>
+
+        <section id="quest" class="tab-pane">
+            <div class="card mini-balance">
+                <div class="mb-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                <div class="mb-info">
+                    <span class="label" data-i18n="your_bix">YOUR BIX</span>
+                    <h2 class="balance-sync">0.00</h2>
+                    <span class="usdt">$0.00 USDT</span>
+                </div>
+            </div>
+            <div class="category-title"><i class="fa-solid fa-film"></i> <span data-i18n="watch_join">WATCH AND JOIN</span></div>
+            </section>
+
+        <section id="network" class="tab-pane">
+            <h2 class="page-title mt-20" data-i18n="referral">Referral</h2>
+            <div class="warning-banner" data-i18n="fair_play">
+                <i class="fa-solid fa-shield-halved"></i> FAIR PLAY ENFORCED — FAKE INVITES PROHIBITED
+            </div>
+
+            <div class="invite-card">
+                <div class="ic-header">
+                    <div>
+                        <h3 data-i18n="invite_earn">Invite & Earn 🎁</h3>
+                        <p><span data-i18n="get">Get</span> <span class="text-yellow">100 BiX</span> <span data-i18n="per_ref">per referral</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="link-card">
+                <div class="lc-title" data-i18n="your_link"><i class="fa-solid fa-share-nodes"></i> YOUR REFERRAL LINK</div>
+                <div class="lc-box">
+                    <div class="link-text" id="ref-link">https://t.me/BiXbot/app?start=...</div>
+                </div>
+                <div class="grid-2 mt-10">
+                    <button class="btn btn-yellow" onclick="copyRef()"><i class="fa-regular fa-copy"></i> <span data-i18n="copy">COPY</span></button>
+                </div>
+            </div>
+        </section>
+
+        </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" data-target="home">
+            <i class="fa-solid fa-house"></i>
+            <span data-i18n="nav_home">HOME</span>
+        </div>
+        <div class="nav-item" data-target="quest">
+            <i class="fa-solid fa-list-check"></i>
+            <span data-i18n="nav_quest">QUEST</span>
+        </div>
+        <div class="nav-item arcade-btn" data-target="arcade">
+            <div class="arcade-icon"><i class="fa-solid fa-gamepad"></i></div>
+            <span data-i18n="nav_arcade">ARCADE</span>
+        </div>
+        <div class="nav-item" data-target="network">
+            <i class="fa-solid fa-user-group"></i>
+            <span data-i18n="nav_network">NETWORK</span>
+        </div>
+        <div class="nav-item" data-target="account">
+            <i class="fa-regular fa-user"></i>
+            <span data-i18n="nav_account">ACCOUNT</span>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
